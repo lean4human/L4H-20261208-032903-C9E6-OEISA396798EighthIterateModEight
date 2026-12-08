@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)\\in\\mathbb Z[[x]]$ be the unique series with $A(0)=0$ satisfying",
+      "id": "integer-zero-constant",
+      "lean_fragment": "∀ A : PowerSeries ℤ, PowerSeries.constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)=x+A^{\\circ4}(x)\\,A^{\\circ5}(x).$$",
+      "id": "fixed-point-equation",
+      "lean_fragment": "A = PowerSeries.X + A396798Eighth.iterate A 4 * A396798Eighth.iterate A 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $A^{\\circ0}(x)=x$ and $A^{\\circ(k+1)}(x)=A^{\\circ k}(A(x))$ for $k\\ge0$.",
+      "id": "composition",
+      "lean_fragment": "| 0 => PowerSeries.X\n  | k + 1 => (A396798Eighth.iterate A k).subst A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$[x^n]A^{\\circ8}(x)\\equiv 0\\pmod{8}\\qquad(n>1).$$",
+      "id": "eighth-congruence",
+      "lean_fragment": "∀ n : ℕ, 1 < n → (8 : ℤ) ∣ PowerSeries.coeff n (A396798Eighth.iterate A 8)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5d13ceb707edb33954b22c74627bb2c1b053243c",
+  "reading": {
+    "en": {
+      "contribution": "The proposition states Hanna's coefficient congruence for the integer fixed point at every degree from two on.",
+      "credit": "Paul D. Hanna posed the eighth conjecture in June 2026. The October 2026 preprint published by Dev D. Goyal supplies the written proof in Corollary 3.2 and §4.4. Its production note credits ChatGPT with finding the proof and writing its Lean formalization, and Claude with checking and revising the work. The fixed TrureTuring proof is credited to its contributors.",
+      "motivation": "The congruence describes the eighth compositional iterate of Hanna's self-referential generating series modulo 8.",
+      "statement": "Let $A(x)\\in\\mathbb Z[[x]]$ be the unique series with $A(0)=0$ satisfying\n$$A(x)=x+A^{\\circ4}(x)\\,A^{\\circ5}(x).$$\nWrite $A^{\\circ0}(x)=x$ and $A^{\\circ(k+1)}(x)=A^{\\circ k}(A(x))$ for $k\\ge0$. The two iterates on the right are multiplied as ordinary formal power series. Prove the coefficient congruence in Hanna’s eighth conjecture.\n$$[x^n]A^{\\circ8}(x)\\equiv 0\\pmod{8}\\qquad(n>1).$$",
+      "title": "OEIS A396798, eighth compositional iterate modulo 8"
+    },
+    "zh": {
+      "contribution": "该命题对唯一整数固定点的第八次复合迭代给出从二次项起的完整系数同余。",
+      "credit": "Paul D. Hanna 于 2026 年 6 月提出第八条猜想。Dev D. Goyal 于同年 10 月发布的预印本在推论 3.2 和第 4.4 节给出书面证明。论文的撰写说明记载 ChatGPT 找到证明并写出该文的 Lean 形式化，Claude 核查并修订论文。本站引用的固定 Lean 声明归功于 TrureTuring 贡献者。",
+      "motivation": "这条同余式刻画 Hanna 自指生成级数的第八次复合迭代在模 8 下的系数。",
+      "statement": "设 $A(x)\\in\\mathbb Z[[x]]$ 为满足 $A(0)=0$ 和下式的唯一形式幂级数。\n$$A(x)=x+A^{\\circ4}(x)\\,A^{\\circ5}(x).$$\n令 $A^{\\circ0}(x)=x$，并对 $k\\ge0$ 令 $A^{\\circ(k+1)}(x)=A^{\\circ k}(A(x))$。方程右端的两个迭代级数按普通形式幂级数相乘。证明 Hanna 第八条猜想中的系数同余式。\n$$[x^n]A^{\\circ8}(x)\\equiv 0\\pmod{8}\\qquad(n>1).$$",
+      "title": "OEIS A396798 的第八次复合迭代模 8"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-032903-C9E6-OEISA396798EighthIterateModEight",
+  "review_scope": {
+    "boundary_cases": "Degree two is included and was checked in Lean. Degree zero has coefficient 0. The fixed-point equation forces linear coefficient 1, which remains 1 under iteration. The original congruence begins at degree two.",
+    "correspondence": {
+      "conclusion": "For every n ≥ 2, 8 divides the integer coefficient of degree n in A^{∘8}.",
+      "correspondence": "The frozen Lean proposition states the congruence for every solution of the source equation. The zero-constant solution exists and is unique, as established by Goyal's Lemma 4.1 and the local Lean fixed-point audit. The independently compiled adapter identifies this solution with the pinned TrureTuring generatingSeries and uses result at every degree in the required range.",
+      "definitions": "The English and Chinese statements use integer formal power series. The zeroth iterate is X and each successor substitutes A into the preceding iterate. The multiplication of the fourth and fifth iterates is ordinary formal power-series multiplication.",
+      "hypotheses": "The quantified series has constant coefficient zero and satisfies A = X + A^{∘4} A^{∘5}. The index is a natural number with 1 < n.",
+      "reviewer": "site-review-4JCHhpKRy3P_LqeXxyAvHrpGV-xBcHSSNagLZmbLq9Y",
+      "scope": "The eighth %C conjecture of Hanna's OEIS entry. The neighboring A396798 conjectures ask different coefficient questions. Goyal's Corollary 3.2, final row, proves this entire clause.",
+      "source_statement": "OEIS A396798, %C eighth conjecture: the coefficient of x^n in the eighth compositional iterate is 0 modulo 8 for n > 1. The %F opening line and (1.a) specify the ordinary generating series and its fixed-point equation."
+    },
+    "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Substitution. The independently compiled solution uses TrureTuring commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f, declaration D5.S1.Recurrence.Residue.IterateProductFourFiveEighthModEight.result, and a fixed-point comparison.",
+    "domains": "PowerSeries ℤ and natural iterate numbers and coefficient indices. Congruence of the coefficients is taken in ℤ modulo 8.",
+    "nonvacuity": "Goyal's Lemma 4.1 supplies the normalized series. The Lean fixed-point audit constructs the zero-constant solution using coefficient stabilization and verifies its uniqueness. This witness makes the quantified implication applicable to Hanna's generating series.",
+    "preparer": "site-publication-5d13ceb707edb33954b22c74627bb2c1b053243c",
+    "reviewer": "site-review-4JCHhpKRy3P_LqeXxyAvHrpGV-xBcHSSNagLZmbLq9Y",
+    "source_sha256": "1a41c2b1c3edfe589cca19e0251f5fcf4eb04a37707785e0c6a95d8c011f422c",
+    "target_digest": "30e9539d777e0efb6ef443b6ba50d1c775339fd7305f6f4a652ae7fdaa73d0fa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A396798, %C, eighth conjecture. %F preamble and equation (1.a) give the definition.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the congruence in OEIS A396798 (June 2026). Dev D. Goyal’s October 2026 preprint supplies a written proof in Corollary 3.2 and reports its own Lean formalization in §5. TrureTuring provides the formal proof D5.S1.Recurrence.Residue.IterateProductFourFiveEighthModEight.result at commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+    "revision": "5d13ceb707edb33954b22c74627bb2c1b053243c",
+    "sha256": "1a41c2b1c3edfe589cca19e0251f5fcf4eb04a37707785e0c6a95d8c011f422c"
+  },
+  "source_digest": "1a41c2b1c3edfe589cca19e0251f5fcf4eb04a37707785e0c6a95d8c011f422c",
+  "sources": {
+    "README.md": {
+      "sha256": "1a41c2b1c3edfe589cca19e0251f5fcf4eb04a37707785e0c6a95d8c011f422c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\n/-- A^{∘k}, with the identity series in degree of iteration zero. -/\nnoncomputable def A396798Eighth.iterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => PowerSeries.X\n  | k + 1 => (A396798Eighth.iterate A k).subst A\n\n/-- OEIS A396798, eighth conjecture, with the source equation from formula (1.a). -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ, PowerSeries.constantCoeff A = 0 →\n    A = PowerSeries.X + A396798Eighth.iterate A 4 * A396798Eighth.iterate A 5 →\n    ∀ n : ℕ, 1 < n → (8 : ℤ) ∣ PowerSeries.coeff n (A396798Eighth.iterate A 8)\n",
+    "state": "preparing",
+    "target_digest": "30e9539d777e0efb6ef443b6ba50d1c775339fd7305f6f4a652ae7fdaa73d0fa"
+  },
+  "target_id": "proposition"
+}
