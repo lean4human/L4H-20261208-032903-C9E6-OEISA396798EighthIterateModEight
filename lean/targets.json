@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-032903-C9E6-OEISA396798EighthIterateModEight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)\\in\\mathbb Z[[x]]$ be the unique series with $A(0)=0$ satisfying\n$$A(x)=x+A^{\\circ4}(x)\\,A^{\\circ5}(x).$$\nWrite $A^{\\circ0}(x)=x$ and $A^{\\circ(k+1)}(x)=A^{\\circ k}(A(x))$ for $k\\ge0$. The two iterates on the right are multiplied as ordinary formal power series. Prove the coefficient congruence in Hanna’s eighth conjecture.\n$$[x^n]A^{\\circ8}(x)\\equiv 0\\pmod{8}\\qquad(n>1).$$",
+          "title": "OEIS A396798, eighth compositional iterate modulo 8",
+          "value": "Together with the constant and linear terms forced by (1.a), the congruence identifies the eighth compositional iterate with the identity series over the integers modulo 8."
+        },
+        "zh": {
+          "statement": "设 $A(x)\\in\\mathbb Z[[x]]$ 为满足 $A(0)=0$ 和下式的唯一形式幂级数。\n$$A(x)=x+A^{\\circ4}(x)\\,A^{\\circ5}(x).$$\n令 $A^{\\circ0}(x)=x$，并对 $k\\ge0$ 令 $A^{\\circ(k+1)}(x)=A^{\\circ k}(A(x))$。方程右端的两个迭代级数按普通形式幂级数相乘。证明 Hanna 第八条猜想中的系数同余式。\n$$[x^n]A^{\\circ8}(x)\\equiv 0\\pmod{8}\\qquad(n>1).$$",
+          "title": "OEIS A396798 的第八次复合迭代模 8",
+          "value": "结合式 (1.a) 确定的常数项和一次项，这一同余式说明第八次复合迭代在模 8 的整数系数环上等于恒等代换。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A396798, %C, eighth conjecture. %F preamble and equation (1.a) give the definition.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the congruence in OEIS A396798 (June 2026). Dev D. Goyal’s October 2026 preprint supplies a written proof in Corollary 3.2 and reports its own Lean formalization in §5. TrureTuring provides the formal proof D5.S1.Recurrence.Residue.IterateProductFourFiveEighthModEight.result at commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+        "revision": "5d13ceb707edb33954b22c74627bb2c1b053243c",
+        "sha256": "1a41c2b1c3edfe589cca19e0251f5fcf4eb04a37707785e0c6a95d8c011f422c"
+      },
+      "state": "preparing",
+      "target_digest": "30e9539d777e0efb6ef443b6ba50d1c775339fd7305f6f4a652ae7fdaa73d0fa"
+    }
+  }
 }
