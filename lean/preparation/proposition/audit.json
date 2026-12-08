@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree two is included and was checked in Lean. Degree zero has coefficient 0. The fixed-point equation forces linear coefficient 1, which remains 1 under iteration. The original congruence begins at degree two.",
+      "clause": "integer-zero-constant",
+      "conclusion": "For every n ≥ 2, 8 divides the integer coefficient of degree n in A^{∘8}.",
+      "definitions": "For every candidate integer power series, the hypothesis requires its constant term to be zero.",
+      "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Substitution. The independently compiled solution uses TrureTuring commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f, declaration D5.S1.Recurrence.Residue.IterateProductFourFiveEighthModEight.result, and a fixed-point comparison.",
+      "hypotheses": "The quantified series has constant coefficient zero and satisfies A = X + A^{∘4} A^{∘5}. The index is a natural number with 1 < n.",
+      "nonvacuity": "Goyal's Lemma 4.1 supplies the normalized series. The Lean fixed-point audit constructs the zero-constant solution using coefficient stabilization and verifies its uniqueness. This witness makes the quantified implication applicable to Hanna's generating series.",
+      "quantifiers": "The quantified series has constant coefficient zero and satisfies A = X + A^{∘4} A^{∘5}. The index is a natural number with 1 < n.",
+      "scope_and_credit": "Paul D. Hanna posed the eighth conjecture in June 2026. The October 2026 preprint published by Dev D. Goyal supplies the written proof in Corollary 3.2 and §4.4. Its production note credits ChatGPT with finding the proof and writing its Lean formalization, and Claude with checking and revising the work. The fixed TrureTuring proof is credited to its contributors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree two is included and was checked in Lean. Degree zero has coefficient 0. The fixed-point equation forces linear coefficient 1, which remains 1 under iteration. The original congruence begins at degree two.",
+      "clause": "fixed-point-equation",
+      "conclusion": "For every n ≥ 2, 8 divides the integer coefficient of degree n in A^{∘8}.",
+      "definitions": "The product uses ordinary multiplication of the fourth and fifth formal iterates. Existence and uniqueness make this the equation for a single series.",
+      "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Substitution. The independently compiled solution uses TrureTuring commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f, declaration D5.S1.Recurrence.Residue.IterateProductFourFiveEighthModEight.result, and a fixed-point comparison.",
+      "hypotheses": "The quantified series has constant coefficient zero and satisfies A = X + A^{∘4} A^{∘5}. The index is a natural number with 1 < n.",
+      "nonvacuity": "Goyal's Lemma 4.1 supplies the normalized series. The Lean fixed-point audit constructs the zero-constant solution using coefficient stabilization and verifies its uniqueness. This witness makes the quantified implication applicable to Hanna's generating series.",
+      "quantifiers": "The quantified series has constant coefficient zero and satisfies A = X + A^{∘4} A^{∘5}. The index is a natural number with 1 < n.",
+      "scope_and_credit": "Paul D. Hanna posed the eighth conjecture in June 2026. The October 2026 preprint published by Dev D. Goyal supplies the written proof in Corollary 3.2 and §4.4. Its production note credits ChatGPT with finding the proof and writing its Lean formalization, and Claude with checking and revising the work. The fixed TrureTuring proof is credited to its contributors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree two is included and was checked in Lean. Degree zero has coefficient 0. The fixed-point equation forces linear coefficient 1, which remains 1 under iteration. The original congruence begins at degree two.",
+      "clause": "composition",
+      "conclusion": "For every n ≥ 2, 8 divides the integer coefficient of degree n in A^{∘8}.",
+      "definitions": "The recursion is over natural iterate numbers with identity base case. The known zero constant coefficient permits formal substitution at every step.",
+      "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Substitution. The independently compiled solution uses TrureTuring commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f, declaration D5.S1.Recurrence.Residue.IterateProductFourFiveEighthModEight.result, and a fixed-point comparison.",
+      "hypotheses": "The quantified series has constant coefficient zero and satisfies A = X + A^{∘4} A^{∘5}. The index is a natural number with 1 < n.",
+      "nonvacuity": "Goyal's Lemma 4.1 supplies the normalized series. The Lean fixed-point audit constructs the zero-constant solution using coefficient stabilization and verifies its uniqueness. This witness makes the quantified implication applicable to Hanna's generating series.",
+      "quantifiers": "The quantified series has constant coefficient zero and satisfies A = X + A^{∘4} A^{∘5}. The index is a natural number with 1 < n.",
+      "scope_and_credit": "Paul D. Hanna posed the eighth conjecture in June 2026. The October 2026 preprint published by Dev D. Goyal supplies the written proof in Corollary 3.2 and §4.4. Its production note credits ChatGPT with finding the proof and writing its Lean formalization, and Claude with checking and revising the work. The fixed TrureTuring proof is credited to its contributors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree two is included and was checked in Lean. Degree zero has coefficient 0. The fixed-point equation forces linear coefficient 1, which remains 1 under iteration. The original congruence begins at degree two.",
+      "clause": "eighth-congruence",
+      "conclusion": "For every n ≥ 2, 8 divides the integer coefficient of degree n in A^{∘8}.",
+      "definitions": "The target extracts the integer coefficient of A^{∘8} and expresses residue zero as divisibility by eight. It includes every n ≥ 2.",
+      "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Substitution. The independently compiled solution uses TrureTuring commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f, declaration D5.S1.Recurrence.Residue.IterateProductFourFiveEighthModEight.result, and a fixed-point comparison.",
+      "hypotheses": "The quantified series has constant coefficient zero and satisfies A = X + A^{∘4} A^{∘5}. The index is a natural number with 1 < n.",
+      "nonvacuity": "Goyal's Lemma 4.1 supplies the normalized series. The Lean fixed-point audit constructs the zero-constant solution using coefficient stabilization and verifies its uniqueness. This witness makes the quantified implication applicable to Hanna's generating series.",
+      "quantifiers": "The quantified series has constant coefficient zero and satisfies A = X + A^{∘4} A^{∘5}. The index is a natural number with 1 < n.",
+      "scope_and_credit": "Paul D. Hanna posed the eighth conjecture in June 2026. The October 2026 preprint published by Dev D. Goyal supplies the written proof in Corollary 3.2 and §4.4. Its production note credits ChatGPT with finding the proof and writing its Lean formalization, and Claude with checking and revising the work. The fixed TrureTuring proof is credited to its contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "353ebba320c83aa514232d56af2579c958df742697274086c0b57071c8d3c0d8",
+  "repository": "lean4human/L4H-20261208-032903-C9E6-OEISA396798EighthIterateModEight",
+  "reviewer_operation": "site-review-4JCHhpKRy3P_LqeXxyAvHrpGV-xBcHSSNagLZmbLq9Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The supplied OEIS internal entry gives the exact eighth conjecture, the integer series with zero constant term, the notation for iterates and equation (1.a). The bilingual production statement, frozen manuscript and actual Lean coincide on the domain, recurrence, ordinary product, iteration count, coefficient index, bound and modulus. Goyal's fixed October 2026 PDF §1.1 quotes the same conjecture, Lemma 4.1 supplies the unique fixed point and Corollary 3.2 proves the clause. At k = 8 its odd term vanishes and 8^(n−1) vanishes modulo 8 for n ≥ 2. The full fixed-point adapter and upstream declaration compile independently with the frozen target.",
+  "source_digest": "1a41c2b1c3edfe589cca19e0251f5fcf4eb04a37707785e0c6a95d8c011f422c",
+  "target_id": "proposition"
+}
